@@ -108,7 +108,7 @@ const reg = [
       <p>
         Our local coordinator, Vikram, identified and trained 12 surveyors to go door-to-door and fill out a digital form
         using SurveyCTO on their smartphones. You can view the form
-        <a href="https://www.dropbox.com/s/sqhaiphz4ehfrtl/listing_final_instrument.xlsx?dl=0"><strong>here</strong></a>.
+        <a href="https://docs.google.com/spreadsheets/d/1dHZMswQD6kAk2J5gPpz5PXc3vAk2aKV_/edit?usp=sharing&amp;ouid=104849607002824839101&amp;rtpof=true&amp;sd=true"><strong>here</strong></a>.
       </p>
       <p>
         The survey ran from 10th to 18th July, 2020 and covered 1495 households. Results from this data are presented
@@ -297,19 +297,8 @@ const reg = [
         </table>
       </div>
 
-      <h3>Dropout analysis (n=53)</h3>
-      <p>Average age at dropout: 7.6 years (median 6)</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Main reason for dropout</th><th class="n">n</th><th class="n">%</th><th></th></tr></thead>
-          <tbody>
-            {dropout.map((r) => (
-              <tr><td>{r.label}</td><td class="n">{r.n}</td><td class="n">{Number(r.pct).toFixed(1)}</td>
-              <td class="barcell"><span class="bar" style={`width:${r.pct}%`}></span></td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h3>Dropout analysis</h3>
+      <p>We are working on cleaning and analysing the data -- we will update findings here when ready.</p>
 
       <h3>Household demographics</h3>
       <div class="table-wrap">
