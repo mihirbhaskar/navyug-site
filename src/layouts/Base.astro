@@ -19,10 +19,10 @@ const t = hi
       desc: 'नवयुग संस्कृति फ़ाउंडेशन पूर्वी दिल्ली में यमुना के किनारे रहने वाले प्रवासी परिवारों के साथ काम करने वाली एक ज़मीनी गैर-लाभकारी संस्था है, ताकि पलायन, बाढ़ और घर की आर्थिक तंगी के बावजूद उनके बच्चों की पढ़ाई जारी रह सके।',
       about: 'हमारे बारे में', programs: 'हमारे कार्यक्रम', impact: 'प्रभाव और शोध', overview: 'सारांश',
       surveys: 'सर्वे और शोध', nets: 'मच्छरदानी वितरण', storm: 'तूफ़ान राहत', team: 'हमारी टीम',
-      stories: 'कहानियाँ', contact: 'संपर्क', donate: 'दान करें', menu: 'मेनू',
+      stories: 'कहानियाँ', photos: 'तस्वीरें', contact: 'संपर्क', donate: 'दान करें', menu: 'मेनू',
       footerAbout: 'पूर्वी दिल्ली में यमुना के किनारे प्रवासी परिवारों के साथ काम करने वाली एक ज़मीनी गैर-लाभकारी संस्था।',
       explore: 'देखें', touch: 'संपर्क करें',
-      fAbout: 'हमारे बारे में', fPrograms: 'हमारे कार्यक्रम', fImpact: 'प्रभाव और शोध', fStories: 'कहानियाँ', fTeam: 'हमारी टीम',
+      fAbout: 'हमारे बारे में', fPrograms: 'हमारे कार्यक्रम', fImpact: 'प्रभाव और शोध', fStories: 'कहानियाँ', fPhotos: 'तस्वीरें', fTeam: 'हमारी टीम',
       fine: 'भारतीय न्यास अधिनियम, 1882 के तहत सार्वजनिक धर्मार्थ न्यास के रूप में पंजीकृत (पंजीकरण सं. 2024/4/IV/2147) · 12A और 80G पंजीकृत · CSR-1: CSR00113586 · NGO दर्पण: DL/2025/0575004',
       toggle: 'English', toggleLang: 'en',
     }
@@ -31,10 +31,10 @@ const t = hi
       desc: 'Navyug Sanskriti Foundation is a grassroots non-profit working with migrant families along the Yamuna floodplain in East Delhi, so that their children can continue their education through migration, floods, and financial pressure at home.',
       about: 'About', programs: 'Our Programs', impact: 'Impact & Research', overview: 'Overview',
       surveys: 'Surveys & research', nets: 'Mosquito net distribution', storm: 'Storm relief', team: 'Our Team',
-      stories: 'Stories', contact: 'Contact', donate: 'Donate', menu: 'Menu',
+      stories: 'Stories', photos: 'Photos', contact: 'Contact', donate: 'Donate', menu: 'Menu',
       footerAbout: 'A grassroots non-profit working with migrant families along the Yamuna floodplain in East Delhi.',
       explore: 'Explore', touch: 'Get in touch',
-      fAbout: 'About us', fPrograms: 'Our programs', fImpact: 'Impact & research', fStories: 'Stories', fTeam: 'Our team',
+      fAbout: 'About us', fPrograms: 'Our programs', fImpact: 'Impact & research', fStories: 'Stories', fPhotos: 'Photos', fTeam: 'Our team',
       fine: 'Registered as a Public Charitable Trust under the Indian Trusts Act, 1882 (Reg. No. 2024/4/IV/2147) · 12A & 80G registered · CSR-1: CSR00113586 · NGO Darpan: DL/2025/0575004',
       toggle: 'हिंदी', toggleLang: 'hi',
     };
@@ -55,6 +55,7 @@ const impactLinks = [
 const moreLinks = [
   { href: L('/team'), label: t.team },
   { href: L('/stories'), label: t.stories },
+  { href: L('/photos'), label: t.photos },
   { href: L('/contact'), label: t.contact },
 ];
 const current = (href: string) => (path === href ? 'page' : undefined);
@@ -120,6 +121,7 @@ const current = (href: string) => (path === href ? 'page' : undefined);
               <li><a href={L('/programs')}>{t.fPrograms}</a></li>
               <li><a href={L('/impact')}>{t.fImpact}</a></li>
               <li><a href={L('/stories')}>{t.fStories}</a></li>
+              <li><a href={L('/photos')}>{t.fPhotos}</a></li>
               <li><a href={L('/team')}>{t.fTeam}</a></li>
             </ul>
           </div>

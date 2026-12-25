@@ -279,3 +279,31 @@ dl.facts dd { margin: 0; }
 .site-footer h4 { color: #fff; font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 12px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer .fine { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+/* Blank image placeholder for cards (replace with a real <img> when available) */
+.img-placeholder {
+  aspect-ratio: 4 / 3; width: 100%; background: var(--surface-alt);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 12px; color: var(--muted); font-size: 0.85rem; border-bottom: 1px solid var(--line);
+}
+
+/* Photos page */
+.page-hero.compact { padding: 24px 0 18px; }
+.page-hero.compact h1 { margin: 0; font-size: 1.8rem; }
+.photos-section { padding: 24px 0 40px; }
+.photos-section h2 { margin: 24px 0 10px; font-size: 1.4rem; }
+.photos-section h2:first-child { margin-top: 0; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 12px; }
+.media-grid button { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; border-radius: var(--radius); overflow: hidden; }
+.media-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .2s; }
+.media-grid button:hover img { transform: scale(1.02); }
+.media-grid .vid { position: relative; }
+.media-grid .vid::after { content: "▶"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 3rem; background: rgba(0,0,0,.25); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+.lightbox::backdrop { background: rgba(0,0,0,.92); }
+.lightbox .stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.lightbox .stage img, .lightbox .stage video { max-width: 92vw; max-height: 90vh; object-fit: contain; }
+.lightbox button { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
+.lightbox button:hover { background: rgba(255,255,255,.3); }
+.lightbox .prev { left: 14px; top: 50%; } .lightbox .next { right: 14px; top: 50%; } .lightbox .close { right: 14px; top: 14px; }
+.lightbox .count { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: #ddd; font-size: .85rem; }

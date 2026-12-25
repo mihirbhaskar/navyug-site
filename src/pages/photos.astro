@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+
+// To add media: drop files in public/images/gallery/ and add an entry to the right group below.
+// Photos: { type: 'image', src, alt }   Videos: { type: 'video', src }
+type Item = { type: 'image' | 'video'; src: string; alt?: string };
+const groups: { title: string; items: Item[] }[] = [
+  {
+    title: 'Office & coaching space',
+    items: [
+      { type: 'image', src: '/images/gallery/coaching-centre-entrance.jpg', alt: 'Entrance and signboard of the Navyug Sanskriti Foundation coaching centre in Trilokpuri' },
+    ],
+  },
+  {
+    title: 'Informal classes',
+    items: [
+      { type: 'image', src: '/images/gallery/informal-class.jpg', alt: 'A teacher writing on the board during an informal class in Yamuna Khadar' },
+    ],
+  },
+  {
+    title: 'Relief campaigns & drives',
+    items: [
+      { type: 'image', src: '/images/covid/ration-distribution-1.jpg', alt: 'Volunteers distributing ration kits near a flyover in East Delhi' },
+      { type: 'image', src: '/images/covid/ration-distribution-2.jpg', alt: 'Volunteers during a ration distribution' },
+    ],
+  },
+];
+---
+
+<Base title="Photos">
+  <section class="page-hero compact"><div class="container"><h1>Photos</h1></div></section>
+
+  <section class="photos-section">
+    <div class="container">
+      {groups.map((g) => (
+        <>
+          <h2>{g.title}</h2>
+          <div class="media-grid">
+            {g.items.map((m) => (
+              <button type="button" data-type={m.type} data-src={m.src} data-alt={m.alt ?? ''} aria-label={m.alt ?? 'Open'}>
+                {m.type === 'video'
+                  ? <div class="vid"><video src={m.src + '#t=0.1'} preload="metadata" muted style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"></video></div>
+                  : <img src={m.src} alt={m.alt ?? ''} loading="lazy" />}
+              </button>
+            ))}
+          </div>
+        </>
+      ))}
+      <p style="margin:24px 0 0;color:var(--ink-soft)">More pictures and videos to come soon.</p>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox">
+    <div class="stage" id="lb-stage"></div>
+    <button class="close" aria-label="Close">×</button>
+    <button class="prev" aria-label="Previous">‹</button>
+    <button class="next" aria-label="Next">›</button>
+    <div class="count" id="lb-count"></div>
+  </dialog>
+</Base>
+
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const stage = document.getElementById('lb-stage')!;
+  const count = document.getElementById('lb-count')!;
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('.media-grid button'));
+  let idx = 0;
+  function show(i: number) {
+    idx = (i + items.length) % items.length;
+    const b = items[idx];
+    stage.innerHTML = '';
+    let el: HTMLElement;
+    if (b.dataset.type === 'video') {
+      const v = document.createElement('video'); v.src = b.dataset.src!; v.controls = true; v.autoplay = true; el = v;
+    } else {
+      const im = document.createElement('img'); im.src = b.dataset.src!; im.alt = b.dataset.alt ?? ''; el = im;
+    }
+    stage.appendChild(el);
+    count.textContent = `${idx + 1} / ${items.length}`;
+  }
+  items.forEach((b, i) => b.addEventListener('click', () => { show(i); dlg.showModal(); }));
+  dlg.querySelector('.next')!.addEventListener('click', () => show(idx + 1));
+  dlg.querySelector('.prev')!.addEventListener('click', () => show(idx - 1));
+  dlg.querySelector('.close')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === stage) dlg.close(); });
+  dlg.addEventListener('close', () => { stage.innerHTML = ''; });
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+</script>
